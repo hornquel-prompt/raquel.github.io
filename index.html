@@ -1,55 +1,222 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Raquel Prompts</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top, #2a1458 0%, #09090b 45%);
+    }
+
+    .glass{
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .card-hover{
+      transition: .3s ease;
+    }
+
+    .card-hover:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.4);
+    }
+
+    textarea{
+      resize: none;
+    }
+
+  </style>
+
 </head>
 
-<body class="bg-zinc-950 text-white">
+<body class="text-white min-h-screen">
 
-  <header class="text-center py-10">
-    <h1 class="text-5xl font-bold">
-      Raquel Prompts
-    </h1>
+  <!-- HERO -->
 
-    <p class="text-zinc-400 mt-3">
-      Galeria de prompts para IA
-    </p>
-  </header>
+  <section class="py-20 px-6">
 
-  <main class="max-w-7xl mx-auto px-6">
+    <div class="max-w-7xl mx-auto text-center">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <span class="px-4 py-2 rounded-full glass text-sm">
+        ✨ Biblioteca Premium de Prompts
+      </span>
 
-      <div class="bg-zinc-900 rounded-2xl overflow-hidden shadow-xl">
+      <h1 class="text-6xl md:text-7xl font-extrabold mt-8 leading-tight">
 
-        <img
-          src="https://images.unsplash.com/photo-1517841905240-472988babdf9"
-          class="w-full h-72 object-cover"
+        Raquel
+        <span class="text-purple-400">
+          Prompts
+        </span>
+
+      </h1>
+
+      <p class="text-zinc-300 mt-6 text-lg max-w-2xl mx-auto">
+
+        Coleção de prompts cinematográficos, ultra realistas e profissionais para criação de imagens IA.
+
+      </p>
+
+      <!-- SEARCH -->
+
+      <div class="max-w-2xl mx-auto mt-10">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Pesquisar prompts..."
+          class="w-full glass rounded-2xl px-6 py-5 bg-transparent outline-none text-white placeholder:text-zinc-400"
         >
 
-        <div class="p-5">
+      </div>
 
-          <h2 class="text-2xl font-bold mb-2">
-            Mulher Atlética
-          </h2>
+    </div>
+
+  </section>
+
+  <!-- CARDS -->
+
+  <section class="px-6 pb-20">
+
+    <div
+      id="promptGrid"
+      class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+    >
+
+      <!-- CARD 1 -->
+
+      <div class="glass rounded-3xl overflow-hidden card-hover prompt-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop"
+          class="w-full h-80 object-cover"
+        >
+
+        <div class="p-6">
+
+          <div class="flex items-center justify-between mb-4">
+
+            <h2 class="text-2xl font-bold">
+              Fashion Woman
+            </h2>
+
+            <span class="text-xs bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full">
+              Fashion
+            </span>
+
+          </div>
 
           <textarea
             id="prompt1"
-            class="w-full bg-zinc-800 rounded-xl p-3 text-sm h-40"
+            class="w-full bg-black/30 rounded-2xl p-4 text-sm h-44 text-zinc-200"
           >
-A beautiful athletic woman running on a professional track during golden hour, cinematic lighting, ultra realistic, sports photography
+Ultra realistic fashion woman walking in Tokyo streets at night, cinematic neon lighting, luxury editorial photography, realistic skin texture, depth of field, 8k
           </textarea>
 
           <button
-            onclick="copiarPrompt('prompt1')"
-            class="mt-4 w-full bg-purple-600 hover:bg-purple-700 transition rounded-xl py-3 font-bold"
+            onclick="copiarPrompt('prompt1', this)"
+            class="mt-5 w-full bg-purple-600 hover:bg-purple-700 transition rounded-2xl py-4 font-semibold"
           >
-            Copiar Prompt
+            📋 Copiar Prompt
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="glass rounded-3xl overflow-hidden card-hover prompt-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop"
+          class="w-full h-80 object-cover"
+        >
+
+        <div class="p-6">
+
+          <div class="flex items-center justify-between mb-4">
+
+            <h2 class="text-2xl font-bold">
+              Nature Scene
+            </h2>
+
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">
+              Nature
+            </span>
+
+          </div>
+
+          <textarea
+            id="prompt2"
+            class="w-full bg-black/30 rounded-2xl p-4 text-sm h-44 text-zinc-200"
+          >
+Beautiful cinematic landscape with mountains, fog, lake reflection, volumetric lighting, highly detailed nature photography, ultra realistic, golden hour
+          </textarea>
+
+          <button
+            onclick="copiarPrompt('prompt2', this)"
+            class="mt-5 w-full bg-emerald-600 hover:bg-emerald-700 transition rounded-2xl py-4 font-semibold"
+          >
+            📋 Copiar Prompt
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="glass rounded-3xl overflow-hidden card-hover prompt-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop"
+          class="w-full h-80 object-cover"
+        >
+
+        <div class="p-6">
+
+          <div class="flex items-center justify-between mb-4">
+
+            <h2 class="text-2xl font-bold">
+              Athletic Girl
+            </h2>
+
+            <span class="text-xs bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full">
+              Sports
+            </span>
+
+          </div>
+
+          <textarea
+            id="prompt3"
+            class="w-full bg-black/30 rounded-2xl p-4 text-sm h-44 text-zinc-200"
+          >
+Athletic woman running on a professional track, sunset lighting, dynamic motion, cinematic sports photography, ultra realistic, high detail
+          </textarea>
+
+          <button
+            onclick="copiarPrompt('prompt3', this)"
+            class="mt-5 w-full bg-orange-600 hover:bg-orange-700 transition rounded-2xl py-4 font-semibold"
+          >
+            📋 Copiar Prompt
           </button>
 
         </div>
@@ -58,20 +225,98 @@ A beautiful athletic woman running on a professional track during golden hour, c
 
     </div>
 
-  </main>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="border-t border-white/10 py-10 px-6 text-center text-zinc-400">
+
+    © 2026 • Raquel Prompts ✨
+
+  </footer>
+
+  <!-- TOAST -->
+
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 bg-purple-600 px-6 py-4 rounded-2xl opacity-0 pointer-events-none transition duration-300"
+  >
+    Prompt copiado ✨
+  </div>
+
+  <!-- SCRIPT -->
 
   <script>
 
-    function copiarPrompt(id) {
+    // COPY PROMPT
+
+    function copiarPrompt(id, botao){
 
       const texto =
-        document.getElementById(id).value;
+      document.getElementById(id).value;
 
       navigator.clipboard.writeText(texto);
 
-      alert("Prompt copiado!");
+      botao.innerHTML = "✅ Copiado!";
+
+      setTimeout(() => {
+
+        botao.innerHTML = "📋 Copiar Prompt";
+
+      }, 2000);
+
+      mostrarToast();
 
     }
+
+    // TOAST
+
+    function mostrarToast(){
+
+      const toast =
+      document.getElementById("toast");
+
+      toast.classList.remove("opacity-0");
+
+      setTimeout(() => {
+
+        toast.classList.add("opacity-0");
+
+      }, 2500);
+
+    }
+
+    // SEARCH
+
+    const searchInput =
+    document.getElementById("searchInput");
+
+    searchInput.addEventListener("input", () => {
+
+      const termo =
+      searchInput.value.toLowerCase();
+
+      const cards =
+      document.querySelectorAll(".prompt-card");
+
+      cards.forEach(card => {
+
+        const texto =
+        card.innerText.toLowerCase();
+
+        if(texto.includes(termo)){
+
+          card.style.display = "block";
+
+        } else {
+
+          card.style.display = "none";
+
+        }
+
+      });
+
+    });
 
   </script>
 
